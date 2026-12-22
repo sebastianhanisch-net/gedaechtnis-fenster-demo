@@ -4,8 +4,6 @@ Wer den Zustand der Welt nicht sieht, kann nur auf das reagieren, was ihm gemeld
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-gedaechtnis-fenster-demo.streamlit.app/)** · [GitHub](https://github.com/sebastianhanisch-net/gedaechtnis-fenster-demo)
 
-*Die Live-Adresse gilt erst nach dem Deploy der App; bis dahin führt sie ins Leere.*
-
 Teil der Reihe „Teilbeobachtbare Entscheidungen“: [Reicht die letzte Meldung?](https://github.com/sebastianhanisch-net/verdeckter-zustand-demo), [Wie sicher muss man sein?](https://github.com/sebastianhanisch-net/belief-demo), [Was ist ein Belief wert?](https://github.com/sebastianhanisch-net/belief-wertfunktion-demo), [Abkürzungen beim Entscheiden unter Unsicherheit](https://github.com/sebastianhanisch-net/punktbasiert-demo), [Lernen, ohne alles zu sehen](https://github.com/sebastianhanisch-net/pomdp-lernen-demo) und [Welches Verfahren wann?](https://github.com/sebastianhanisch-net/pomdp-verfahrenswahl-demo).
 
 ## Die Kernaussage
