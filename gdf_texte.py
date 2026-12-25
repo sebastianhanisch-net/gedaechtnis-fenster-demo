@@ -147,12 +147,12 @@ einfachste Form von Gedächtnis, nicht die beste.
 def fachteil_bedingung(tab):
     alphas = [E.fall(tab, a, q)["filter"]["alpha"] for a in C.AUFGABEN for q in C.Q_STUFEN[a]]
     return f"""
-**Ein einfaches Maß für Filterstabilität schlägt hier nicht an.** Kara und Yüksel zeigen (nach der Kurzfassung) Fehlerschranken für Fenster aus
-Meldungen **und** Aktionen, wenn der Filter stabil ist. Ein einfaches Maß dafür ist α = (1 − δ(T))(2 − δ(Z)) < 1 mit dem Dobrushin-Koeffizienten δ
-der Übergänge T und des Sensors Z; ob es die Bedingung der Arbeit ist, ist am Original zu prüfen. Hier liegt α zwischen {E.zahl(min(alphas))} und
-{E.zahl(max(alphas))}, also nie unter 1. (Weil der Sensor des Tigers von der Aktion abhängt, nehme ich für δ(Z) das Minimum über die Aktionen; das
-ist eine eigene Anpassung.) Dass der Filter hier trotzdem schnell vergisst, ist **gemessen, nicht bewiesen**. Aus α ≥ 1 folgt nicht, dass er nicht
-vergisst.
+**Ein einfaches Maß für Filterstabilität schlägt hier nicht an.** Kara und Yüksel geben Fehlerschranken für Fenster aus Meldungen **und**
+Aktionen an. Eine ihrer Voraussetzungen ist α = (1 − δ(T))(2 − δ(Z)) < 1 mit dem Dobrushin-Koeffizienten δ der Übergänge T (kleinster Wert über
+die Aktionen) und des Sensors Z; dass der Filter dann exponentiell schnell vergisst, steht bei ihnen als Theorem 5 nach McDonald und Yüksel.
+Hier liegt α zwischen {E.zahl(min(alphas))} und {E.zahl(max(alphas))}, also nie unter 1. (Bei Kara und Yüksel hängt der Sensor nicht von der
+Aktion ab; weil er das beim Tiger tut, nehme ich für δ(Z) das Minimum über die Aktionen. Das ist eine eigene Anpassung.) Dass der Filter hier
+trotzdem schnell vergisst, ist **gemessen, nicht bewiesen**. Aus α ≥ 1 folgt nicht, dass er nicht vergisst.
 """
 
 
@@ -275,14 +275,14 @@ $\mathrm{TV}(b^{(k)}_t, b_t) = \tfrac12 \sum_s |b^{(k)}_t(s) - b_t(s)|$.
 """
 
 LITERATUR = (
-    "**Literatur (Lesestufe in Klammern).** A. D. Kara, S. Yüksel: Near Optimality of Finite Memory Feedback Policies in Partially Observed "
-    "Markov Decision Processes, [arXiv 2010.07452](https://arxiv.org/abs/2010.07452) (nur Kurzfassung): Bei endlich vielen Meldungen und "
-    "Aktionen ist eine Regel auf einem Fenster der jüngsten Meldungen und Aktionen nahezu optimal, wenn milde Stabilitätsbedingungen des Filters "
-    "gelten. S. Singh, T. Jaakkola, M. Jordan: Learning Without State-Estimation in Partially Observable Markovian Decision Processes, ICML 1994 "
-    "(nur Kurzfassung): untersucht Lernverfahren ohne Zustandsschätzung und schlägt vor, auch würfelnde Regeln zuzulassen. M. Hausknecht, "
-    "P. Stone: Deep Recurrent Q-Learning for Partially Observable MDPs, "
-    "[arXiv 1507.06527](https://arxiv.org/abs/1507.06527) (nur Kurzfassung): Ein gelerntes, rekurrentes Gedächtnis statt eines festen Fensters. "
-    "Alle Aussagen über diese Arbeiten sind am Original zu prüfen."
+    "**Literatur.** A. D. Kara, S. Yüksel: Near Optimality of Finite Memory Feedback Policies in Partially Observed Markov Decision Processes, "
+    "[arXiv 2010.07452](https://arxiv.org/abs/2010.07452): Bei endlich vielen Meldungen und Aktionen ist eine Regel auf einem Fenster der jüngsten "
+    "Meldungen und Aktionen nahezu optimal, wenn der Filter stabil ist (abgezinste Kosten; Fehlerschranken, die unter weiteren Voraussetzungen "
+    "exponentiell mit der Fensterlänge fallen). S. Singh, T. Jaakkola, M. Jordan: Learning Without State-Estimation in Partially Observable "
+    "Markovian Decision Processes, ICML 1994: untersucht Lernen ohne Zustandsschätzung mit zeitlich gleichbleibenden Regeln ohne Gedächtnis; die beste würfelnde "
+    "solche Regel kann beliebig besser sein als die beste ohne Würfeln. M. Hausknecht, P. Stone: Deep Recurrent Q-Learning for Partially Observable MDPs, "
+    "[arXiv 1507.06527](https://arxiv.org/abs/1507.06527): Ein Netz, das je Schritt nur ein Bild bekommt und sich mit einem LSTM erinnert, statt "
+    "die letzten vier Bilder zu sehen; in ihren Atari-Versuchen eine brauchbare Alternative, beim Lernen ohne systematischen Vorteil."
 )
 
 VERWANDT = (

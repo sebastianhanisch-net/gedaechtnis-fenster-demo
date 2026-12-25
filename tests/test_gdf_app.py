@@ -90,5 +90,5 @@ def test_fachteil_und_literatur_vorhanden():
     at = _app()
     text = _text(at)
     for stueck in ("Fensterbelief", "kein endliches Fenster", "Dobrushin", "Breitenmessung", "Schicht statt Dauerbetrieb", "Lesehilfe",
-                   "Teil der Reihe", "am Original", "Verwandte Demos"):
+                   "Teil der Reihe", "McDonald", "Verwandte Demos"):
         assert stueck in text, stueck

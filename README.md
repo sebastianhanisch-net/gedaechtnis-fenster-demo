@@ -66,16 +66,14 @@ Gezählt ab einem Beobachtungswert über 1 (Zufallsaufgaben, Zufalls-Seed 777: �
 * Eine Einstellung: Dauerbetrieb, fester Start, eigene Aktion je kurzer Vorgeschichte.
 * „Eigene Züge merken ist nie schlechter“ gilt bei gleicher Länge und gleicher Startregel.
 * Kleine, gebaute Welten (Tiger 2 Zustände, Gang 4 Zellen, Zufallsaufgaben 2 bis 4).
-* Das einfache Maß α = (1 − δ(T))(2 − δ(Z)) < 1 für Filterstabilität ist hier nicht erfüllt (α zwischen 1,40 und 2,00); ob es die Bedingung von Kara und Yüksel ist, ist am Original zu prüfen. Dass der Filter schnell vergisst, ist gemessen.
+* Das einfache Maß α = (1 − δ(T))(2 − δ(Z)) < 1 für Filterstabilität (eine Voraussetzung der Fehlerschranken von Kara und Yüksel, bei ihnen Theorem 5 nach McDonald und Yüksel) ist hier nicht erfüllt (α zwischen 1,40 und 2,00). Für δ(Z) ist beim Tiger das Minimum über die Aktionen genommen, weil sein Sensor von der Aktion abhängt (eigene Anpassung). Dass der Filter trotzdem schnell vergisst, ist gemessen, nicht bewiesen.
 * „Kein endliches k“ ist nur für den Tiger mit q = 0,85 und Hörkosten 1 gezeigt.
 
 ## Literatur
 
-Lesestufe in Klammern; alle Aussagen über diese Arbeiten sind am Original zu prüfen.
-
-* A. D. Kara, S. Yüksel: Near Optimality of Finite Memory Feedback Policies in Partially Observed Markov Decision Processes, https://arxiv.org/abs/2010.07452 (nur Kurzfassung).
-* S. Singh, T. Jaakkola, M. Jordan: Learning Without State-Estimation in Partially Observable Markovian Decision Processes, ICML 1994 (nur Kurzfassung).
-* M. Hausknecht, P. Stone: Deep Recurrent Q-Learning for Partially Observable MDPs, https://arxiv.org/abs/1507.06527 (nur Kurzfassung).
+* A. D. Kara, S. Yüksel: Near Optimality of Finite Memory Feedback Policies in Partially Observed Markov Decision Processes, https://arxiv.org/abs/2010.07452. Bei endlich vielen Meldungen und Aktionen ist eine Regel auf einem Fenster der jüngsten Meldungen und Aktionen nahezu optimal, wenn der Filter stabil ist (abgezinste Kosten).
+* S. Singh, T. Jaakkola, M. Jordan: Learning Without State-Estimation in Partially Observable Markovian Decision Processes, ICML 1994. Zeitlich gleichbleibende Regeln ohne Gedächtnis; die beste würfelnde solche Regel kann beliebig besser sein als die beste ohne Würfeln.
+* M. Hausknecht, P. Stone: Deep Recurrent Q-Learning for Partially Observable MDPs, https://arxiv.org/abs/1507.06527. Ein gelerntes Gedächtnis (LSTM) in einem Deep-Q-Netz statt eines Fensters aus den letzten vier Bildern.
 
 ## Verwandte Demos
 

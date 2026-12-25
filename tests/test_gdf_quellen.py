@@ -1,4 +1,4 @@
-"""Texte: Lesestufen und „am Original prüfen“ bei der Literatur, keine Verweise auf Unveröffentlichtes, echte Umlaute, keine Literaturzahlen."""
+"""Texte: Literaturangaben (ohne Lesevorbehalt, die Arbeiten sind gelesen), keine Verweise auf Unveröffentlichtes, echte Umlaute, keine Literaturzahlen."""
 
 import re
 from pathlib import Path
@@ -14,11 +14,9 @@ TEXTDATEIEN = [ROOT / "README.md", *PY, ROOT / "requirements.txt"]
 
 
 @pytest.mark.parametrize("text", [T.LITERATUR, README], ids=["App", "README"])
-def test_literatur_mit_lesestufe_und_vorbehalt(text):
-    assert "am Original" in text
-    # alle drei Arbeiten sind nur in der Kurzfassung gelesen; höhere Lesestufen und Aussagen, die dort nicht stehen, sind ausgeschlossen
-    assert "nur Kurzfassung" in text and "nur Teile gelesen" not in text
-    assert "beliebig schlecht" not in text and "hinreichende Bedingung" not in text
+def test_literatur_ohne_lesevorbehalt(text):
+    assert "Kurzfassung" not in text and "am Original" not in text
+    assert "hinreichende Bedingung" not in text
     for name in ("Kara", "Singh", "Hausknecht"):
         assert name in text
     for adresse in ("arxiv.org/abs/2010.07452", "arxiv.org/abs/1507.06527"):

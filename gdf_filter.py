@@ -65,8 +65,8 @@ def dobrushin(Kern) -> float:
 
 
 def alpha(P) -> float:
-    """alpha = (1 - delta(T)) (2 - delta(Z)) (Kara/Yüksel; die Bedingung lautet alpha < 1). delta = Dobrushin-Koeffizient. Weil der Sensor
-    im Tiger von der Aktion abhängt, wird delta(Z) als Minimum über die Aktionen gebildet (eigene Anpassung)."""
+    """alpha = (1 - delta(T)) (2 - delta(Z)) (McDonald/Yüksel, bei Kara/Yüksel Theorem 5 und Annahme 4: alpha < 1). delta = Dobrushin-Koeffizient.
+    Weil der Sensor im Tiger von der Aktion abhängt, wird delta(Z) als Minimum über die Aktionen gebildet (eigene Anpassung)."""
     dT = min(dobrushin(P.T[a]) for a in range(P.A))
     dZ = min(dobrushin(P.Z[a]) for a in range(P.A))
     return float((1 - dT) * (2 - dZ))
