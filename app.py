@@ -64,6 +64,21 @@ st.html(kopf_css(dunkles_design()))
 with st.container(key="kopf"):
     st.title(T.TITEL)
 st.markdown(T.INTRO)
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/eigene-zuege-merken-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Wer nicht sieht, was wirklich ist, kann nur auf das reagieren, was ihm gemeldet wurde und was er selbst getan hat. Die Demo merkt sich davon nur die letzten paar Schritte.
+
+Merkt man sich neben den Meldungen auch die eigenen Züge, ist die beste Regel bei gleich langem Gedächtnis und gleichem Anfang nie schlechter, denn sie kann die Züge auch übergehen. Beim Tiger ist sie oft viel besser, weil die eigenen Züge die Welt verändern.
+
+Ein kurzes Gedächtnis reicht aber nicht immer. Beim Tiger, dessen Gehör in 85 % der Fälle stimmt, gibt es keine Länge, die alles perfekt macht; ein anderes Gedächtnis, das einen Unterschied mitzählt, schafft es.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/eigene-zuege-merken-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.markdown(T.REIHE)
 
 with st.expander("So funktioniert die Demo", expanded=True):
@@ -141,6 +156,20 @@ with st.expander("🚧 Wo die Annahmen enden"):
     st.markdown(T.ANNAHMEN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/eigene-zuege-merken-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Gedächtnis aus den letzten $k$ Schritten. Gesucht ist die beste Aktion für jeden möglichen Inhalt, und wie viel damit verloren geht.
+
+| Symbol | Bedeutung |
+|---|---|
+| $k$ | Zahl der gemerkten Schritte |
+| $g$ | verfehlter Anteil: 0 = nichts verloren, 1 = so gut wie ohne Sensor, über 1 = schlechter |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/eigene-zuege-merken-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.FORMELN)
 
 st.markdown(T.LITERATUR)
